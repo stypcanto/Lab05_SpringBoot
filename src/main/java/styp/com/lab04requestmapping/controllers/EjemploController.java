@@ -14,7 +14,7 @@ public class EjemploController {
     @GetMapping("/detalles_info")
     public String info(Model model){
 
-        Empleados empleado1 = new Empleados("Juan", "Rodriguez", "Calle 1 No 2", "Gerente",
+        Empleados empleado1 = new Empleados("Juan", "Rodriguez", null, "Gerente",
                 35, 95959595, 001);
 
        model.addAttribute("Empleado", empleado1);

@@ -22,8 +22,11 @@ Este proyecto es una aplicación web desarrollada con **Spring Boot**, que combi
 
 ```bash
 src/
+src/
 ├── main/
 │   ├── java/styp/com/lab04requestmapping
+│   │   ├── DTO/
+│   │   │   └── ClaseDTO.java                     # Objeto de transferencia de datos (DTO)
 │   │   ├── Lab04RequestMappingApplication.java   # Clase principal que arranca la aplicación
 │   │   ├── controllers/
 │   │   │   ├── EjemploController.java            # Controlador MVC con Thymeleaf
@@ -35,7 +38,8 @@ src/
 │       ├── static/css/styles.css                 # Archivos estáticos (CSS)
 │       └── templates/detalles_info.html          # Vista con Thymeleaf
 └── test/java/styp/com/lab04requestmapping
-    └── Lab04RequestMappingApplicationTests.java  # Pruebas unitariasClase para pruebas unitarias
+    └── Lab04RequestMappingApplicationTests.java  # Pruebas unitarias
+    
 ```
 
 
@@ -68,40 +72,30 @@ public class EjemploController {
 
 ```
 
-🔹 Controlador REST (JSON)
+🔹 Controlador REST (JSON con DTO)
 
 Ruta: /api/detalles_info2
-Retorna un objeto Empleado dentro de una respuesta JSON.
+Retorna un objeto ClaseDTO en formato JSON.
 
 ```java
 @RestController
 @RequestMapping("/api")
 public class EjemploRestController {
     @RequestMapping(path="/detalles_info2")
-    public Map<String, Object> detalles_info2() {
-        Empleados empleado1 = new Empleados("Juan", "Rodriguez", "Calle 1 No 2", "Gerente", 35, 95959595, 1);
-        Map<String, Object> respuesta = new HashMap<>();
-        respuesta.put("Empleado", "Datos empleado");
-        respuesta.put("Informacion", empleado1);
-        return respuesta;
+    public ClaseDTO detalles_info2() {
+        ClaseDTO usuario1 = new ClaseDTO();
+        usuario1.setTitulo("Administrador");
+        usuario1.setUsuario("InformatigCnfig");
+        return usuario1;
     }
 }
 ```
 📌 Ejemplo de respuesta JSON:
 ```json
 {
-  "Empleado": "Datos empleado",
-  "Informacion": {
-    "nombre": "Juan",
-    "apellido": "Rodriguez",
-    "direccion": "Calle 1 No 2",
-    "puesto": "Gerente",
-    "edad": 35,
-    "telefono": 95959595,
-    "id": 1
-  }
+  "titulo": "Administrador",
+  "usuario": "InformatigCnfig"
 }
-
 
 ```
 
@@ -149,7 +143,7 @@ Los estilos se cargan desde static/css/styles.css.
 
 Ambos manejan rutas y solicitudes del usuario, y actúan como intermediarios entre la lógica y la respuesta.
 
-
+- DTO (Data Transfer Object) → Facilita el envío de datos estructurados sin exponer directamente las entidades del modelo.
 
 ## 🎯 Objetivo Educativo
 
